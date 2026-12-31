@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONOS 2027 — The Quantum Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/terminal.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <div class="loader-ring"></div>
+      <p class="loader-label">INITIALIZING <span>CHRONOS // 2027</span></p>
+      <p class="loader-sub">Compiling GLSL shaders &amp; quantum particles...</p>
+    </div>
+  </div>
+  <canvas id="webgl-canvas" aria-label="Interactive 3D New Year 2027 Scene"></canvas>
+  <div class="cinematic-vignette" aria-hidden="true"></div>
+  <header class="hud-top">
+    <div class="brand-badge">
+      <span class="pulse-dot"></span>
+      <span>CHRONOS<span class="accent">.2027</span></span>
+    </div>
+    <div class="hud-actions">
+      <button id="audio-toggle" class="icon-btn" type="button" title="Toggle Sound"><span id="audio-label">SFX: OFF</span></button>
+      <button id="firework-btn" class="icon-btn" type="button" title="Launch Fireworks"><span>IGNITE</span></button>
+      <button id="share-btn" class="icon-btn" type="button" title="Create Personalized Wish Link"><span>SHARE ?to=</span></button>
+      <button id="terminal-toggle" class="icon-btn terminal-btn" type="button" title="Open Developer Terminal (~)"><span>&gt;_</span></button>
+    </div>
+  </header>
+  <div id="greeting-banner" class="greeting-banner hidden">
+    <span class="greeting-prefix">TRANSMISSION FOR</span>
+    <span id="greeting-name" class="greeting-name"></span>
+  </div>
+  <section class="hero-caption">
+    <p id="stage-kicker" class="stage-kicker">PHASE 01 // ECHOES OF 2026</p>
+    <h1 id="stage-title" class="stage-title">Scroll Through The Quantum Portal</h1>
+    <p id="countdown-readout" class="countdown-readout">HAPPY NEW YEAR 2027</p>
+  </section>
+  <footer class="hud-bottom">
+    <div class="hint-group">
+      <span>Click anywhere for 3D fireworks</span>
+      <span class="sep">•</span>
+      <span>Press <kbd>~</kbd> for terminal</span>
+    </div>
+    <div class="scroll-indicator">
+      <span class="scroll-text">SCROLL</span>
+      <div class="scroll-track"><div id="scroll-progress-bar" class="scroll-bar"></div></div>
+    </div>
+    <div class="credit-tag">SOUMYADIP.dev</div>
+  </footer>
+  <aside id="dev-terminal" class="dev-terminal hidden" role="dialog" aria-label="Developer Terminal">
+    <div class="terminal-header">
+      <div class="terminal-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+      <span class="terminal-title">chronos@2027:~#</span>
+      <button id="terminal-close" class="terminal-close" type="button" aria-label="Close Terminal">×</button>
+    </div>
+    <div id="terminal-output" class="terminal-output"></div>
+    <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+      <span class="terminal-prompt">&gt;</span>
+      <input id="terminal-input" type="text" spellcheck="false" placeholder="type 'help' for commands..." />
+    </form>
+  </aside>
+  <div id="toast" class="toast hidden"></div>
+  <main class="scroll-container" aria-hidden="true"><div class="scroll-spacer"></div></main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
